@@ -1,0 +1,2307 @@
+{
+  "schema_version": "1.0",
+  "count": 71,
+  "kali_baseline_count": 49,
+  "extended_count": 22,
+  "tools": [
+    {
+      "id": "0trace",
+      "name": "0trace",
+      "executable": "0trace.sh",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "route_discovery"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "TCP traceroute tool that traverses stateful firewalls within an existing session.",
+      "upstream_url": "https://www.kali.org/tools/0trace/",
+      "kali_url": "https://www.kali.org/tools/0trace/",
+      "package_names": {
+        "apt_kali": "0trace",
+        "pacman_blackarch": "0trace"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Legacy tool; requires root/raw sockets. Alternative: intrace or traceroute/mtr.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "arping",
+      "name": "arping",
+      "executable": "arping",
+      "category": "host_discovery",
+      "scan_modes": [
+        "active",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Sends ARP and/or ICMP requests to discover hosts on a local Ethernet segment.",
+      "upstream_url": "https://github.com/ThomasHabets/arping",
+      "kali_url": "https://www.kali.org/tools/arping/",
+      "package_names": {
+        "apt_kali": "arping",
+        "apt_debian": "arping",
+        "apt_ubuntu": "arping",
+        "dnf": "iputils",
+        "pacman": "iputils",
+        "zypper": "iputils"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Note: iputils-arping vs ThomasHabets arping differ slightly in CLI flags.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "braa",
+      "name": "braa",
+      "executable": "braa",
+      "category": "snmp_discovery",
+      "scan_modes": [
+        "active",
+        "snmp"
+      ],
+      "restricted": true,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "High-speed mass SNMP scanner for querying SNMP OIDs across authorized hosts.",
+      "upstream_url": "https://www.kali.org/tools/braa/",
+      "kali_url": "https://www.kali.org/tools/braa/",
+      "package_names": {
+        "apt_kali": "braa",
+        "pacman_blackarch": "braa"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Restricted: mass-query behavior can overload network devices. Prefer snmpcheck for single-host checks.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dmitry",
+      "name": "DMitry",
+      "executable": "dmitry",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "active",
+        "domain_recon"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Deepmagic Information Gathering Tool for WHOIS, Netcraft, subdomain, and email lookups.",
+      "upstream_url": "https://github.com/jaygreig86/dmitry",
+      "kali_url": "https://www.kali.org/tools/dmitry/",
+      "package_names": {
+        "apt_kali": "dmitry",
+        "apt_debian": "dmitry",
+        "apt_ubuntu": "dmitry",
+        "pacman_blackarch": "dmitry"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Legacy C tool; modern alternatives include theHarvester and Subfinder.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnsenum",
+      "name": "dnsenum",
+      "executable": "dnsenum",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "active",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Perl script for DNS enumeration including NS/MX/A records, zone transfers, and brute-force.",
+      "upstream_url": "https://github.com/fwaeytens/dnsenum",
+      "kali_url": "https://www.kali.org/tools/dnsenum/",
+      "package_names": {
+        "apt_kali": "dnsenum",
+        "apt_debian": "dnsenum",
+        "apt_ubuntu": "dnsenum",
+        "pacman_blackarch": "dnsenum"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 3,
+      "notes": "Adapter supports safe non-brute DNS record enumeration by default.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnsmap",
+      "name": "dnsmap",
+      "executable": "dnsmap",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "active",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Passive/dictionary-based subdomain discovery tool for authorized domain assessments.",
+      "upstream_url": "https://www.kali.org/tools/dnsmap/",
+      "kali_url": "https://www.kali.org/tools/dnsmap/",
+      "package_names": {
+        "apt_kali": "dnsmap",
+        "apt_debian": "dnsmap",
+        "apt_ubuntu": "dnsmap",
+        "pacman_blackarch": "dnsmap"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Legacy; modern maintained alternatives: subfinder, dnsx.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnsrecon",
+      "name": "DNSRecon",
+      "executable": "dnsrecon",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "active",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Python DNS enumeration script supporting standard records, SRV, DNSSEC, and JSON/XML output.",
+      "upstream_url": "https://github.com/darkoperator/dnsrecon",
+      "kali_url": "https://www.kali.org/tools/dnsrecon/",
+      "package_names": {
+        "apt_kali": "dnsrecon",
+        "apt_debian": "dnsrecon",
+        "apt_ubuntu": "dnsrecon",
+        "pacman_blackarch": "dnsrecon",
+        "pip": "dnsrecon"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 12,
+      "notes": "Supports JSON output (-j) for reliable structured parsing.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnstracer",
+      "name": "dnstracer",
+      "executable": "dnstracer",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "active",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "BSD-2-Clause",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Traces DNS resolution paths from root servers to authoritative nameservers.",
+      "upstream_url": "https://www.kali.org/tools/dnstracer/",
+      "kali_url": "https://www.kali.org/tools/dnstracer/",
+      "package_names": {
+        "apt_kali": "dnstracer",
+        "apt_debian": "dnstracer",
+        "apt_ubuntu": "dnstracer",
+        "dnf": "dnstracer",
+        "pacman_blackarch": "dnstracer"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Unmaintained; alternative: dig +trace.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnswalk",
+      "name": "dnswalk",
+      "executable": "dnswalk",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "active",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "DNS zone database debugger performing zone transfers to check record consistency.",
+      "upstream_url": "https://www.kali.org/tools/dnswalk/",
+      "kali_url": "https://www.kali.org/tools/dnswalk/",
+      "package_names": {
+        "apt_kali": "dnswalk",
+        "apt_debian": "dnswalk",
+        "apt_ubuntu": "dnswalk",
+        "pacman_blackarch": "dnswalk"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Unmaintained Perl tool; verify license terms upstream.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "enum4linux",
+      "name": "enum4linux",
+      "executable": "enum4linux",
+      "category": "smb_discovery",
+      "scan_modes": [
+        "active",
+        "smb"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Enumerates SMB shares, policies, and domain metadata from Windows/Samba hosts.",
+      "upstream_url": "https://github.com/CiscoCXSecurity/enum4linux",
+      "kali_url": "https://www.kali.org/tools/enum4linux/",
+      "package_names": {
+        "apt_kali": "enum4linux",
+        "pacman_blackarch": "enum4linux"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 2,
+      "notes": "Requires Samba client utilities (smbclient, nmblookup). Maintained successor: enum4linux-ng.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "fierce",
+      "name": "fierce",
+      "executable": "fierce",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "active",
+        "dns_enum",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Python DNS reconnaissance tool for locating non-contiguous IP space and hostnames.",
+      "upstream_url": "https://github.com/mschwager/fierce",
+      "kali_url": "https://www.kali.org/tools/fierce/",
+      "package_names": {
+        "apt_kali": "fierce",
+        "apt_debian": "fierce",
+        "apt_ubuntu": "fierce",
+        "pacman_blackarch": "fierce",
+        "pip": "fierce"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 5,
+      "notes": "Python 3 rewrite actively maintained on GitHub.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "firewalk",
+      "name": "firewalk",
+      "executable": "firewalk",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "route_discovery"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "BSD-2-Clause",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Determines which layer-4 protocols a gateway/firewall passes using TTL analysis.",
+      "upstream_url": "https://www.kali.org/tools/firewalk/",
+      "kali_url": "https://www.kali.org/tools/firewalk/",
+      "package_names": {
+        "apt_kali": "firewalk",
+        "pacman_blackarch": "firewalk"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Restricted and unmaintained; requires root/raw sockets. Disabled in standard scan profiles.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "fping",
+      "name": "fping",
+      "executable": "fping",
+      "category": "host_discovery",
+      "scan_modes": [
+        "active",
+        "host_discovery",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "BSD-3-Clause",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "High-efficiency ICMP echo probe utility for authorized host discovery across ranges.",
+      "upstream_url": "https://github.com/schweikert/fping",
+      "kali_url": "https://www.kali.org/tools/fping/",
+      "package_names": {
+        "apt_kali": "fping",
+        "apt_debian": "fping",
+        "apt_ubuntu": "fping",
+        "dnf": "fping",
+        "pacman": "fping",
+        "zypper": "fping"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 1,
+      "notes": "Conservative interval defaults enforced in adapter.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "fragrouter",
+      "name": "fragrouter",
+      "executable": "fragrouter",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "BSD-3-Clause",
+      "maintenance_status": "deprecated",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Network packet fragmentation router (legacy IDS testing tool).",
+      "upstream_url": "https://www.kali.org/tools/fragrouter/",
+      "kali_url": "https://www.kali.org/tools/fragrouter/",
+      "package_names": {
+        "apt_kali": "fragrouter",
+        "pacman_blackarch": "fragrouter"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 1,
+      "notes": "RESTRICTED & DISABLED: IDS/IPS evasion functionality is explicitly excluded from IGDS.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "ftester",
+      "name": "ftester",
+      "executable": "ftest",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "GPL-2.0",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Legacy firewall and IDS testing tool composed of packet generator and sniffer.",
+      "upstream_url": "https://www.kali.org/tools/ftester/",
+      "kali_url": "https://www.kali.org/tools/ftester/",
+      "package_names": {
+        "apt_kali": "ftester",
+        "pacman_blackarch": "ftester"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 1,
+      "notes": "RESTRICTED & DISABLED: Unmaintained packet crafting / IDS testing tool.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "hping3",
+      "name": "hping3",
+      "executable": "hping3",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "TCP/IP packet assembler and analyzer for network diagnostics.",
+      "upstream_url": "https://www.kali.org/tools/hping3/",
+      "kali_url": "https://www.kali.org/tools/hping3/",
+      "package_names": {
+        "apt_kali": "hping3",
+        "apt_debian": "hping3",
+        "apt_ubuntu": "hping3",
+        "dnf": "hping3",
+        "pacman": "hping",
+        "zypper": "hping"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 1,
+      "notes": "RESTRICTED: Can generate disruptive traffic/floods. Not exposed in standard scan workflows.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "ike-scan",
+      "name": "ike-scan",
+      "executable": "ike-scan",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0+",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Discovers and fingerprints IPsec VPN gateways speaking the IKE protocol.",
+      "upstream_url": "https://github.com/royhills/ike-scan",
+      "kali_url": "https://www.kali.org/tools/ike-scan/",
+      "package_names": {
+        "apt_kali": "ike-scan",
+        "apt_debian": "ike-scan",
+        "apt_ubuntu": "ike-scan",
+        "dnf": "ike-scan",
+        "pacman_blackarch": "ike-scan"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 2,
+      "notes": "Use only against explicitly authorized VPN gateways.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "intrace",
+      "name": "intrace",
+      "executable": "intrace",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "route_discovery"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "GPL-2.0+",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Traceroute-like utility that traces hops along existing TCP connections.",
+      "upstream_url": "https://github.com/robertswiecki/intrace",
+      "kali_url": "https://www.kali.org/tools/intrace/",
+      "package_names": {
+        "apt_kali": "intrace",
+        "pacman_blackarch": "intrace"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Requires root/CAP_NET_RAW.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "irpas",
+      "name": "irpas",
+      "executable": "cdp",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "Mixed-Custom",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Legacy Internetwork Routing Protocol Attack Suite.",
+      "upstream_url": "https://www.kali.org/tools/irpas/",
+      "kali_url": "https://www.kali.org/tools/irpas/",
+      "package_names": {
+        "apt_kali": "irpas",
+        "pacman_blackarch": "irpas"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 1,
+      "notes": "RESTRICTED & DISABLED: Active routing protocol disruption capabilities are excluded.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "lbd",
+      "name": "lbd",
+      "executable": "lbd",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Load Balancing Detector checking DNS and HTTP headers for load balancers.",
+      "upstream_url": "https://www.kali.org/tools/lbd/",
+      "kali_url": "https://www.kali.org/tools/lbd/",
+      "package_names": {
+        "apt_kali": "lbd",
+        "pacman_blackarch": "lbd"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Simple shell script; prone to false positives on modern CDNs.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "legion",
+      "name": "Legion",
+      "executable": "legion",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Semi-automated GUI network reconnaissance framework (fork of Sparta).",
+      "upstream_url": "https://github.com/GoVanguard/legion",
+      "kali_url": "https://www.kali.org/tools/legion/",
+      "package_names": {
+        "apt_kali": "legion",
+        "pacman_blackarch": "legion"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 25,
+      "notes": "Standalone GUI tool; IGDS provides its own unified GUI instead.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "maltego",
+      "name": "Maltego",
+      "executable": "maltego",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "osint"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Proprietary-Freeware",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Visual link-analysis OSINT platform (Community Edition has transform and rate limits).",
+      "upstream_url": "https://www.maltego.com/",
+      "kali_url": "https://www.kali.org/tools/maltego/",
+      "package_names": {
+        "apt_kali": "maltego",
+        "pacman_blackarch": "maltego"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 180,
+      "api_key_required": true,
+      "notes": "NOT open source. Proprietary software requiring account registration; commercial features require paid license.",
+      "source_group": "kali_baseline",
+      "version_signature": ""
+    },
+    {
+      "id": "masscan",
+      "name": "Masscan",
+      "executable": "masscan",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "AGPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Asynchronous TCP port scanner capable of very high packet rates.",
+      "upstream_url": "https://github.com/robertdavidgraham/masscan",
+      "kali_url": "https://www.kali.org/tools/masscan/",
+      "package_names": {
+        "apt_kali": "masscan",
+        "apt_debian": "masscan",
+        "apt_ubuntu": "masscan",
+        "dnf": "masscan",
+        "pacman": "masscan"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 2,
+      "notes": "RESTRICTED: High-rate / internet-wide scanning is explicitly disabled in IGDS. Use rate-limited Nmap instead.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "metagoofil",
+      "name": "Metagoofil",
+      "executable": "metagoofil",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "metadata"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Extracts public document metadata (PDF, DOC, XLS, PPT) for authorized OSINT reviews.",
+      "upstream_url": "https://github.com/opsdisk/metagoofil",
+      "kali_url": "https://www.kali.org/tools/metagoofil/",
+      "package_names": {
+        "apt_kali": "metagoofil",
+        "pacman_blackarch": "metagoofil"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 5,
+      "notes": "opsdisk fork updates search engine handling; search engines may rate-limit queries.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "nbtscan",
+      "name": "nbtscan",
+      "executable": "nbtscan",
+      "category": "smb_discovery",
+      "scan_modes": [
+        "active",
+        "smb",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows"
+      ],
+      "description": "Scans authorized IP networks for NetBIOS name information.",
+      "upstream_url": "https://github.com/resurrecting-open-source-projects/nbtscan",
+      "kali_url": "https://www.kali.org/tools/nbtscan/",
+      "package_names": {
+        "apt_kali": "nbtscan",
+        "apt_debian": "nbtscan",
+        "apt_ubuntu": "nbtscan",
+        "dnf": "nbtscan",
+        "pacman_blackarch": "nbtscan"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Useful for internal LAN inventory.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "ncat",
+      "name": "Ncat",
+      "executable": "ncat",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Nmap-NPSL",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Networking utility from the Nmap project for reading/writing TCP/UDP data and banner checks.",
+      "upstream_url": "https://nmap.org/ncat/",
+      "kali_url": "https://www.kali.org/tools/nmap/",
+      "package_names": {
+        "apt_kali": "ncat",
+        "apt_debian": "ncat",
+        "apt_ubuntu": "ncat",
+        "dnf": "nmap-ncat",
+        "pacman": "nmap",
+        "zypper": "nmap"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 2,
+      "notes": "Licensed under Nmap Public Source License (source-available, not OSI-approved).",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "netdiscover",
+      "name": "netdiscover",
+      "executable": "netdiscover",
+      "category": "host_discovery",
+      "scan_modes": [
+        "passive",
+        "active",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Active/passive ARP reconnaissance tool for discovering hosts on local wireless/wired LANs.",
+      "upstream_url": "https://github.com/netdiscover-scanner/netdiscover",
+      "kali_url": "https://www.kali.org/tools/netdiscover/",
+      "package_names": {
+        "apt_kali": "netdiscover",
+        "apt_debian": "netdiscover",
+        "apt_ubuntu": "netdiscover",
+        "pacman": "netdiscover",
+        "zypper": "netdiscover"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 2,
+      "notes": "Passive mode (-p) listens to ARP traffic without transmitting packets; requires root/CAP_NET_RAW.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "netmask",
+      "name": "netmask",
+      "executable": "netmask",
+      "category": "network_discovery",
+      "scan_modes": [
+        "passive"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0+",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Generates concise CIDR/netmask representations for IP address ranges.",
+      "upstream_url": "https://github.com/tlby/netmask",
+      "kali_url": "https://www.kali.org/tools/netmask/",
+      "package_names": {
+        "apt_kali": "netmask",
+        "apt_debian": "netmask",
+        "apt_ubuntu": "netmask",
+        "pacman_blackarch": "netmask"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Offline utility; IGDS also computes CIDR normalization natively with Python ipaddress.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "executable": "nmap",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "host_discovery",
+        "service_discovery",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Nmap-NPSL",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Industry-standard network mapper for host discovery, port scanning, and service version detection.",
+      "upstream_url": "https://nmap.org/",
+      "kali_url": "https://www.kali.org/tools/nmap/",
+      "package_names": {
+        "apt_kali": "nmap",
+        "apt_debian": "nmap",
+        "apt_ubuntu": "nmap",
+        "dnf": "nmap",
+        "pacman": "nmap",
+        "zypper": "nmap"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 28,
+      "notes": "Source-available under Nmap Public Source License (not OSI-approved). Adapter enforces safe -T3 timing and XML output (-oX -).",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "onesixtyone",
+      "name": "onesixtyone",
+      "executable": "onesixtyone",
+      "category": "snmp_discovery",
+      "scan_modes": [
+        "active",
+        "snmp"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Fast SNMP scanner for authorized discovery of SNMP-enabled devices.",
+      "upstream_url": "https://github.com/trailofbits/onesixtyone",
+      "kali_url": "https://www.kali.org/tools/onesixtyone/",
+      "package_names": {
+        "apt_kali": "onesixtyone",
+        "apt_debian": "onesixtyone",
+        "apt_ubuntu": "onesixtyone",
+        "pacman_blackarch": "onesixtyone"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Use only against authorized devices with approved read-only community configuration.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "p0f",
+      "name": "p0f",
+      "executable": "p0f",
+      "category": "host_discovery",
+      "scan_modes": [
+        "passive",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "Mixed-Custom",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Passive OS fingerprinting tool analyzing observed TCP/IP traffic without sending probes.",
+      "upstream_url": "https://lcamtuf.coredump.cx/p0f3/",
+      "kali_url": "https://www.kali.org/tools/p0f/",
+      "package_names": {
+        "apt_kali": "p0f",
+        "apt_debian": "p0f",
+        "apt_ubuntu": "p0f",
+        "dnf": "p0f",
+        "pacman": "p0f",
+        "zypper": "p0f"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "LGPLv2.1+ signature database; passive capture requires root/CAP_NET_RAW.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "qsslcaudit",
+      "name": "qsslcaudit",
+      "executable": "qsslcaudit",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Tests SSL/TLS clients' certificate validation behavior in controlled labs.",
+      "upstream_url": "https://github.com/gremwell/qsslcaudit",
+      "kali_url": "https://www.kali.org/tools/qsslcaudit/",
+      "package_names": {
+        "apt_kali": "qsslcaudit",
+        "pacman_blackarch": "qsslcaudit"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 4,
+      "notes": "Client-side TLS lab testing tool.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "recon-ng",
+      "name": "Recon-ng",
+      "executable": "recon-ng",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "osint",
+        "domain_recon"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Modular Python web reconnaissance framework with workspace and SQLite datastore.",
+      "upstream_url": "https://github.com/lanmaster53/recon-ng",
+      "kali_url": "https://www.kali.org/tools/recon-ng/",
+      "package_names": {
+        "apt_kali": "recon-ng",
+        "pacman_blackarch": "recon-ng"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 18,
+      "api_key_required": false,
+      "notes": "Many marketplace modules require optional third-party API keys.",
+      "source_group": "kali_baseline",
+      "version_signature": ""
+    },
+    {
+      "id": "smbmap",
+      "name": "SMBMap",
+      "executable": "smbmap",
+      "category": "smb_discovery",
+      "scan_modes": [
+        "active",
+        "smb"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Enumerates SMB shares and permissions on authorized Windows/Samba hosts.",
+      "upstream_url": "https://github.com/ShawnDEvans/smbmap",
+      "kali_url": "https://www.kali.org/tools/smbmap/",
+      "package_names": {
+        "apt_kali": "smbmap",
+        "apt_debian": "smbmap",
+        "apt_ubuntu": "smbmap",
+        "pacman_blackarch": "smbmap",
+        "pip": "smbmap"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 8,
+      "notes": "IGDS only supports read-only share discovery; never password spraying.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "smtp-user-enum",
+      "name": "smtp-user-enum",
+      "executable": "smtp-user-enum",
+      "category": "osint",
+      "scan_modes": [
+        "active",
+        "email_config"
+      ],
+      "restricted": true,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Enumerates SMTP accounts via VRFY/EXPN/RCPT on explicitly authorized mail servers.",
+      "upstream_url": "https://github.com/pentestmonkey/smtp-user-enum",
+      "kali_url": "https://www.kali.org/tools/smtp-user-enum/",
+      "package_names": {
+        "apt_kali": "smtp-user-enum",
+        "pacman_blackarch": "smtp-user-enum"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Restricted: user enumeration may trigger alerts or violate policy; disabled by default.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "snmpcheck",
+      "name": "snmpcheck",
+      "executable": "snmp-check",
+      "category": "snmp_discovery",
+      "scan_modes": [
+        "active",
+        "snmp"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "legacy",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Enumerates system, network, and service information via read-only SNMP queries.",
+      "upstream_url": "https://www.kali.org/tools/snmpcheck/",
+      "kali_url": "https://www.kali.org/tools/snmpcheck/",
+      "package_names": {
+        "apt_kali": "snmpcheck",
+        "pacman_blackarch": "snmpcheck"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 2,
+      "notes": "Kali binary is named snmp-check.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "ssldump",
+      "name": "ssldump",
+      "executable": "ssldump",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "passive",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "BSD-3-Clause",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "SSLv3/TLS network protocol analyzer for inspecting TLS handshakes.",
+      "upstream_url": "https://github.com/adulau/ssldump",
+      "kali_url": "https://www.kali.org/tools/ssldump/",
+      "package_names": {
+        "apt_kali": "ssldump",
+        "apt_debian": "ssldump",
+        "apt_ubuntu": "ssldump",
+        "dnf": "ssldump",
+        "pacman": "ssldump"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Live packet capture requires root/CAP_NET_RAW.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "sslh",
+      "name": "sslh",
+      "executable": "sslh",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "passive"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0+",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Protocol demultiplexer (SSL/SSH/OpenVPN/HTTP) included in Kali's metapackage.",
+      "upstream_url": "https://github.com/yrutschle/sslh",
+      "kali_url": "https://www.kali.org/tools/sslh/",
+      "package_names": {
+        "apt_kali": "sslh",
+        "apt_debian": "sslh",
+        "apt_ubuntu": "sslh",
+        "dnf": "sslh",
+        "pacman": "sslh",
+        "zypper": "sslh"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Primarily a server multiplexer utility rather than an active scanner.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "sslscan",
+      "name": "sslscan",
+      "executable": "sslscan",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0+",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Queries SSL/TLS services to enumerate supported protocols, ciphers, and certificates.",
+      "upstream_url": "https://github.com/rbsec/sslscan",
+      "kali_url": "https://www.kali.org/tools/sslscan/",
+      "package_names": {
+        "apt_kali": "sslscan",
+        "apt_debian": "sslscan",
+        "apt_ubuntu": "sslscan",
+        "dnf": "sslscan",
+        "pacman": "sslscan",
+        "zypper": "sslscan"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 3,
+      "notes": "Supports XML output (--xml=-) for clean parsing.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "sslyze",
+      "name": "SSLyze",
+      "executable": "sslyze",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "AGPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast Python library and CLI for analyzing SSL/TLS server configurations.",
+      "upstream_url": "https://github.com/nabla-c0d3/sslyze",
+      "kali_url": "https://www.kali.org/tools/sslyze/",
+      "package_names": {
+        "apt_kali": "sslyze",
+        "apt_debian": "sslyze",
+        "apt_ubuntu": "sslyze",
+        "pacman_blackarch": "sslyze",
+        "pip": "sslyze"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 20,
+      "notes": "Outputs structured JSON via --json_out.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "swaks",
+      "name": "Swaks",
+      "executable": "swaks",
+      "category": "osint",
+      "scan_modes": [
+        "active",
+        "email_config"
+      ],
+      "restricted": true,
+      "requires_root": false,
+      "license": "GPL-2.0+",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Swiss Army Knife for SMTP testing and diagnostics on authorized mail servers.",
+      "upstream_url": "https://github.com/jetmore/swaks",
+      "kali_url": "https://www.kali.org/tools/swaks/",
+      "package_names": {
+        "apt_kali": "swaks",
+        "apt_debian": "swaks",
+        "apt_ubuntu": "swaks",
+        "dnf": "swaks",
+        "pacman": "swaks"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Restricted to prevent accidental mail relay or spam; use only on test mail servers.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "thc-ipv6",
+      "name": "THC-IPv6",
+      "executable": "atk6-alive6",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "AGPL-3.0",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Suite of IPv6 diagnostic and security testing tools.",
+      "upstream_url": "https://github.com/vanhauser-thc/thc-ipv6",
+      "kali_url": "https://www.kali.org/tools/thc-ipv6/",
+      "package_names": {
+        "apt_kali": "thc-ipv6",
+        "pacman_blackarch": "thc-ipv6"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 4,
+      "notes": "RESTRICTED: Contains disruptive IPv6 spoofing/DoS tools that are excluded from IGDS.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "executable": "theHarvester",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "osint",
+        "domain_recon",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Gathers emails, subdomains, hosts, and names from public OSINT sources.",
+      "upstream_url": "https://github.com/laramies/theHarvester",
+      "kali_url": "https://www.kali.org/tools/theharvester/",
+      "package_names": {
+        "apt_kali": "theharvester",
+        "apt_debian": "theharvester",
+        "apt_ubuntu": "theharvester",
+        "pacman_blackarch": "theharvester"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 35,
+      "api_key_required": false,
+      "notes": "Default passive sources work without API keys; optional keys enable additional sources.",
+      "source_group": "kali_baseline",
+      "version_signature": ""
+    },
+    {
+      "id": "tlssled",
+      "name": "tlssled",
+      "executable": "tlssled",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Legacy bash wrapper around sslscan and openssl for TLS checks.",
+      "upstream_url": "https://www.kali.org/tools/tlssled/",
+      "kali_url": "https://www.kali.org/tools/tlssled/",
+      "package_names": {
+        "apt_kali": "tlssled",
+        "pacman_blackarch": "tlssled"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "notes": "Unmaintained; prefer sslscan, sslyze, or testssl.sh.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "twofi",
+      "name": "twofi",
+      "executable": "twofi",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "osint"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "deprecated",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Legacy Twitter word list generator (depends on deprecated Twitter API v1.1).",
+      "upstream_url": "https://github.com/digininja/twofi",
+      "kali_url": "https://www.kali.org/tools/twofi/",
+      "package_names": {
+        "apt_kali": "twofi",
+        "pacman_blackarch": "twofi"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 1,
+      "api_key_required": true,
+      "notes": "Deprecated due to X/Twitter API restrictions; password wordlist usage excluded.",
+      "source_group": "kali_baseline",
+      "version_signature": ""
+    },
+    {
+      "id": "unicornscan",
+      "name": "Unicornscan",
+      "executable": "unicornscan",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": true,
+      "requires_root": true,
+      "license": "GPL-2.0",
+      "maintenance_status": "unmaintained",
+      "supported_os": [
+        "linux"
+      ],
+      "description": "Legacy asynchronous stateless TCP/UDP scanner.",
+      "upstream_url": "https://www.kali.org/tools/unicornscan/",
+      "kali_url": "https://www.kali.org/tools/unicornscan/",
+      "package_names": {
+        "apt_kali": "unicornscan",
+        "pacman_blackarch": "unicornscan"
+      },
+      "adapter_status": "restricted_disabled",
+      "estimated_size_mb": 2,
+      "notes": "RESTRICTED & UNMAINTAINED: High-rate stateless scanning excluded. Use rate-limited Nmap.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "urlcrazy",
+      "name": "URLCrazy",
+      "executable": "urlcrazy",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Generates domain typos and variations to detect typosquatting/brand abuse.",
+      "upstream_url": "https://github.com/urbanadventurer/urlcrazy",
+      "kali_url": "https://www.kali.org/tools/urlcrazy/",
+      "package_names": {
+        "apt_kali": "urlcrazy",
+        "pacman_blackarch": "urlcrazy"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 2,
+      "notes": "Check license terms (free for non-commercial/educational use depending on version). Alternative: dnstwist.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "wafw00f",
+      "name": "WAFW00F",
+      "executable": "wafw00f",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "BSD-3-Clause",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Identifies and fingerprints Web Application Firewalls (WAFs) protecting a web app.",
+      "upstream_url": "https://github.com/EnableSecurity/wafw00f",
+      "kali_url": "https://www.kali.org/tools/wafw00f/",
+      "package_names": {
+        "apt_kali": "wafw00f",
+        "apt_debian": "wafw00f",
+        "apt_ubuntu": "wafw00f",
+        "pacman_blackarch": "wafw00f",
+        "pip": "wafw00f"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 4,
+      "notes": "Supports JSON output (-f json -o -) for structured WAF fingerprinting.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "zenmap",
+      "name": "Zenmap",
+      "executable": "zenmap",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Nmap-NPSL",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Official graphical frontend for Nmap.",
+      "upstream_url": "https://nmap.org/zenmap/",
+      "kali_url": "https://www.kali.org/tools/zenmap/",
+      "package_names": {
+        "apt_kali": "zenmap",
+        "apt_debian": "zenmap",
+        "apt_ubuntu": "zenmap",
+        "dnf": "nmap-frontend",
+        "pacman": "nmap",
+        "zypper": "zenmap"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 15,
+      "notes": "Standalone GUI; IGDS runs Nmap CLI directly under safe controls. Licensed under Nmap-NPSL.",
+      "source_group": "kali_baseline",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "amass",
+      "name": "OWASP Amass",
+      "executable": "amass",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain",
+        "domain_recon"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Apache-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "In-depth attack surface mapping and passive asset discovery using open-source data.",
+      "upstream_url": "https://github.com/owasp-amass/amass",
+      "package_names": {
+        "apt_kali": "amass",
+        "pacman_blackarch": "amass",
+        "go": "github.com/owasp-amass/amass/v4/...@master"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 45,
+      "notes": "Passive mode recommended for low-noise discovery; optional API keys enhance coverage.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "subfinder",
+      "name": "Subfinder",
+      "executable": "subfinder",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast passive subdomain discovery tool returning valid subdomains via public sources.",
+      "upstream_url": "https://github.com/projectdiscovery/subfinder",
+      "package_names": {
+        "apt_kali": "subfinder",
+        "pacman_blackarch": "subfinder",
+        "go": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 20,
+      "notes": "JSONL output (-json) supported natively by IGDS adapter.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "assetfinder",
+      "name": "Assetfinder",
+      "executable": "assetfinder",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Finds related domains and subdomains from public certificate transparency and OSINT.",
+      "upstream_url": "https://github.com/tomnomnom/assetfinder",
+      "package_names": {
+        "apt_kali": "assetfinder",
+        "pacman_blackarch": "assetfinder",
+        "go": "github.com/tomnomnom/assetfinder@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 8,
+      "notes": "Use --subs-only to stay closer to target domain; IGDS still re-validates scope.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "findomain",
+      "name": "Findomain",
+      "executable": "findomain",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Cross-platform subdomain enumerator written in Rust.",
+      "upstream_url": "https://github.com/Findomain/Findomain",
+      "package_names": {
+        "pacman_blackarch": "findomain"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 12,
+      "notes": "Install via official GitHub releases or cargo.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnsx",
+      "name": "dnsx",
+      "executable": "dnsx",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "active",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast multi-purpose DNS toolkit for querying A/AAAA/CNAME/MX/TXT/NS records.",
+      "upstream_url": "https://github.com/projectdiscovery/dnsx",
+      "package_names": {
+        "apt_kali": "dnsx",
+        "pacman_blackarch": "dnsx",
+        "go": "github.com/projectdiscovery/dnsx/cmd/dnsx@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 18,
+      "notes": "Supports JSONL output for structured ingestion.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnstwist",
+      "name": "dnstwist",
+      "executable": "dnstwist",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Apache-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Domain name permutation engine for detecting lookalike/typosquatting domains.",
+      "upstream_url": "https://github.com/elceef/dnstwist",
+      "package_names": {
+        "apt_kali": "dnstwist",
+        "apt_debian": "dnstwist",
+        "apt_ubuntu": "dnstwist",
+        "dnf": "dnstwist",
+        "pacman": "dnstwist",
+        "pip": "dnstwist"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 5,
+      "notes": "Supports JSON output (--format json).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "naabu",
+      "name": "Naabu",
+      "executable": "naabu",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast port scanner written in Go with conservative rate limiting support.",
+      "upstream_url": "https://github.com/projectdiscovery/naabu",
+      "package_names": {
+        "apt_kali": "naabu",
+        "pacman_blackarch": "naabu",
+        "go": "github.com/projectdiscovery/naabu/v2/cmd/naabu@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 18,
+      "notes": "Supports JSONL output (-json) and rate cap (-rate).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "rustscan",
+      "name": "RustScan",
+      "executable": "rustscan",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Modern fast port scanner written in Rust with Nmap hand-off.",
+      "upstream_url": "https://github.com/RustScan/RustScan",
+      "package_names": {
+        "pacman_blackarch": "rustscan"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 15,
+      "notes": "Install via official GitHub release or cargo; respect conservative batch sizes.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "arp-scan",
+      "name": "arp-scan",
+      "executable": "arp-scan",
+      "category": "host_discovery",
+      "scan_modes": [
+        "active",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "ARP scanning and OUI vendor fingerprinting tool for local Ethernet networks.",
+      "upstream_url": "https://github.com/royhills/arp-scan",
+      "package_names": {
+        "apt_kali": "arp-scan",
+        "apt_debian": "arp-scan",
+        "apt_ubuntu": "arp-scan",
+        "dnf": "arp-scan",
+        "pacman": "arp-scan",
+        "zypper": "arp-scan"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 2,
+      "notes": "Requires root/CAP_NET_RAW for raw ARP frames.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "httpx-pd",
+      "name": "ProjectDiscovery httpx",
+      "executable": "httpx",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Multi-purpose HTTP toolkit for probing status codes, titles, and tech stacks.",
+      "upstream_url": "https://github.com/projectdiscovery/httpx",
+      "package_names": {
+        "apt_kali": "httpx-toolkit",
+        "pacman_blackarch": "httpx",
+        "go": "github.com/projectdiscovery/httpx/cmd/httpx@latest"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 24,
+      "version_signature": "projectdiscovery",
+      "notes": "WARNING: Python's HTTP client package also installs an executable named 'httpx'. IGDS checks version output to avoid false detection.",
+      "source_group": "open_source_extended",
+      "api_key_required": false
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "executable": "whatweb",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Next-generation web scanner identifying CMS, frameworks, servers, and headers.",
+      "upstream_url": "https://github.com/urbanadventurer/WhatWeb",
+      "package_names": {
+        "apt_kali": "whatweb",
+        "apt_debian": "whatweb",
+        "apt_ubuntu": "whatweb",
+        "pacman_blackarch": "whatweb"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 8,
+      "notes": "Supports JSON output (--log-json=-).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "executable": "katana",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Next-generation crawling and spidering framework for web asset inventory.",
+      "upstream_url": "https://github.com/projectdiscovery/katana",
+      "package_names": {
+        "apt_kali": "katana",
+        "pacman_blackarch": "katana",
+        "go": "github.com/projectdiscovery/katana/cmd/katana@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 28,
+      "notes": "Use strict scope flags (-cs) to stay within authorized domain.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "gowitness",
+      "name": "GoWitness",
+      "executable": "gowitness",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Web screenshot utility using headless Chrome for visual web asset inventory.",
+      "upstream_url": "https://github.com/sensepost/gowitness",
+      "package_names": {
+        "pacman_blackarch": "gowitness",
+        "go": "github.com/sensepost/gowitness@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 30,
+      "notes": "Requires Chromium/Chrome installed locally.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "testssl",
+      "name": "testssl.sh",
+      "executable": "testssl.sh",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Command-line tool checking server TLS/SSL protocols, ciphers, and misconfigurations.",
+      "upstream_url": "https://github.com/drwetter/testssl.sh",
+      "package_names": {
+        "apt_kali": "testssl.sh",
+        "apt_debian": "testssl.sh",
+        "apt_ubuntu": "testssl.sh",
+        "dnf": "testssl.sh",
+        "pacman": "testssl.sh"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 6,
+      "notes": "Supports JSON output (--jsonfile-pretty).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "spiderfoot",
+      "name": "SpiderFoot",
+      "executable": "spiderfoot",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "osint",
+        "domain_recon"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Open-source OSINT automation tool integrating 200+ public intelligence modules.",
+      "upstream_url": "https://github.com/smicallef/spiderfoot",
+      "package_names": {
+        "apt_kali": "spiderfoot",
+        "pacman_blackarch": "spiderfoot"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 60,
+      "api_key_required": false,
+      "notes": "Core modules run without API keys; optional integrations accept keys.",
+      "source_group": "open_source_extended",
+      "version_signature": ""
+    },
+    {
+      "id": "nslookup",
+      "name": "nslookup (System DNS)",
+      "executable": "nslookup",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in OS DNS lookup utility for querying A, AAAA, MX, NS, TXT, and SOA records.",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+      "package_names": {
+        "apt_debian": "dnsutils",
+        "apt_ubuntu": "dnsutils",
+        "dnf": "bind-utils",
+        "pacman": "bind",
+        "zypper": "bind-utils"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Pre-installed on Windows 11; works offline from Kali/WSL2.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "ping",
+      "name": "ping (System ICMP)",
+      "executable": "ping",
+      "category": "host_discovery",
+      "scan_modes": [
+        "active",
+        "host_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in ICMP echo reachability utility with cross-OS flag adaptation.",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping",
+      "package_names": {
+        "apt_debian": "iputils-ping",
+        "apt_ubuntu": "iputils-ping",
+        "dnf": "iputils",
+        "pacman": "iputils",
+        "zypper": "iputils"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Pre-installed on Windows 11 and Linux. Limited to 2-4 probes.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "tracert",
+      "name": "traceroute / tracert",
+      "executable": "tracert",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "route_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in network route discovery utility (uses tracert on Windows, traceroute on Linux).",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+      "package_names": {
+        "apt_debian": "traceroute",
+        "apt_ubuntu": "traceroute",
+        "dnf": "traceroute",
+        "pacman": "traceroute",
+        "zypper": "traceroute"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Pre-installed on Windows 11; max 15 hops default.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "arp-table",
+      "name": "ARP Neighbor Table",
+      "executable": "arp",
+      "category": "host_discovery",
+      "scan_modes": [
+        "passive",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Reads the local OS ARP cache without transmitting any probe traffic.",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp",
+      "package_names": {
+        "apt_debian": "net-tools",
+        "apt_ubuntu": "net-tools",
+        "dnf": "net-tools",
+        "pacman": "net-tools",
+        "zypper": "net-tools"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "100% passive local host cache inspection.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "openssl-tls",
+      "name": "OpenSSL TLS Inspector",
+      "executable": "openssl",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Apache-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Inspects X.509 certificates, SANs, issuer, validity dates, and TLS protocol negotiation.",
+      "upstream_url": "https://www.openssl.org/",
+      "package_names": {
+        "apt_kali": "openssl",
+        "apt_debian": "openssl",
+        "apt_ubuntu": "openssl",
+        "dnf": "openssl",
+        "pacman": "openssl",
+        "zypper": "openssl"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 5,
+      "notes": "Works natively on Windows (via Git OpenSSL) and Linux.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "python-http-probe",
+      "name": "IGDS HTTP Header & Tech Probe",
+      "executable": "python",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in read-only HTTP/HTTPS header, title, security-header, and technology fingerprinter.",
+      "upstream_url": "https://github.com/TanzimSQA/igds",
+      "package_names": {},
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Uses Python stdlib urllib/ssl with strict scope revalidation on redirects and zero external deps.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "python-dns-email",
+      "name": "IGDS Email Domain Analyzer (SPF/DMARC/MX)",
+      "executable": "python",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "email_config",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Analyzes MX, SPF, and DMARC DNS records via system nslookup/dig without sending mail.",
+      "upstream_url": "https://github.com/TanzimSQA/igds",
+      "package_names": {},
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Safe read-only DNS configuration check.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    }
+  ]
+}

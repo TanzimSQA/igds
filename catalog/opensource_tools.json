@@ -1,0 +1,716 @@
+{
+  "schema_version": "1.0",
+  "count": 22,
+  "tools": [
+    {
+      "id": "amass",
+      "name": "OWASP Amass",
+      "executable": "amass",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain",
+        "domain_recon"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Apache-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "In-depth attack surface mapping and passive asset discovery using open-source data.",
+      "upstream_url": "https://github.com/owasp-amass/amass",
+      "package_names": {
+        "apt_kali": "amass",
+        "pacman_blackarch": "amass",
+        "go": "github.com/owasp-amass/amass/v4/...@master"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 45,
+      "notes": "Passive mode recommended for low-noise discovery; optional API keys enhance coverage.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "subfinder",
+      "name": "Subfinder",
+      "executable": "subfinder",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast passive subdomain discovery tool returning valid subdomains via public sources.",
+      "upstream_url": "https://github.com/projectdiscovery/subfinder",
+      "package_names": {
+        "apt_kali": "subfinder",
+        "pacman_blackarch": "subfinder",
+        "go": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 20,
+      "notes": "JSONL output (-json) supported natively by IGDS adapter.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "assetfinder",
+      "name": "Assetfinder",
+      "executable": "assetfinder",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Finds related domains and subdomains from public certificate transparency and OSINT.",
+      "upstream_url": "https://github.com/tomnomnom/assetfinder",
+      "package_names": {
+        "apt_kali": "assetfinder",
+        "pacman_blackarch": "assetfinder",
+        "go": "github.com/tomnomnom/assetfinder@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 8,
+      "notes": "Use --subs-only to stay closer to target domain; IGDS still re-validates scope.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "findomain",
+      "name": "Findomain",
+      "executable": "findomain",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "subdomain"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Cross-platform subdomain enumerator written in Rust.",
+      "upstream_url": "https://github.com/Findomain/Findomain",
+      "package_names": {
+        "pacman_blackarch": "findomain"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 12,
+      "notes": "Install via official GitHub releases or cargo.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnsx",
+      "name": "dnsx",
+      "executable": "dnsx",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "active",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast multi-purpose DNS toolkit for querying A/AAAA/CNAME/MX/TXT/NS records.",
+      "upstream_url": "https://github.com/projectdiscovery/dnsx",
+      "package_names": {
+        "apt_kali": "dnsx",
+        "pacman_blackarch": "dnsx",
+        "go": "github.com/projectdiscovery/dnsx/cmd/dnsx@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 18,
+      "notes": "Supports JSONL output for structured ingestion.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "dnstwist",
+      "name": "dnstwist",
+      "executable": "dnstwist",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Apache-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Domain name permutation engine for detecting lookalike/typosquatting domains.",
+      "upstream_url": "https://github.com/elceef/dnstwist",
+      "package_names": {
+        "apt_kali": "dnstwist",
+        "apt_debian": "dnstwist",
+        "apt_ubuntu": "dnstwist",
+        "dnf": "dnstwist",
+        "pacman": "dnstwist",
+        "pip": "dnstwist"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 5,
+      "notes": "Supports JSON output (--format json).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "naabu",
+      "name": "Naabu",
+      "executable": "naabu",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Fast port scanner written in Go with conservative rate limiting support.",
+      "upstream_url": "https://github.com/projectdiscovery/naabu",
+      "package_names": {
+        "apt_kali": "naabu",
+        "pacman_blackarch": "naabu",
+        "go": "github.com/projectdiscovery/naabu/v2/cmd/naabu@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 18,
+      "notes": "Supports JSONL output (-json) and rate cap (-rate).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "rustscan",
+      "name": "RustScan",
+      "executable": "rustscan",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "service_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Modern fast port scanner written in Rust with Nmap hand-off.",
+      "upstream_url": "https://github.com/RustScan/RustScan",
+      "package_names": {
+        "pacman_blackarch": "rustscan"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 15,
+      "notes": "Install via official GitHub release or cargo; respect conservative batch sizes.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "arp-scan",
+      "name": "arp-scan",
+      "executable": "arp-scan",
+      "category": "host_discovery",
+      "scan_modes": [
+        "active",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": true,
+      "license": "GPL-3.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "ARP scanning and OUI vendor fingerprinting tool for local Ethernet networks.",
+      "upstream_url": "https://github.com/royhills/arp-scan",
+      "package_names": {
+        "apt_kali": "arp-scan",
+        "apt_debian": "arp-scan",
+        "apt_ubuntu": "arp-scan",
+        "dnf": "arp-scan",
+        "pacman": "arp-scan",
+        "zypper": "arp-scan"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 2,
+      "notes": "Requires root/CAP_NET_RAW for raw ARP frames.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "httpx-pd",
+      "name": "ProjectDiscovery httpx",
+      "executable": "httpx",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Multi-purpose HTTP toolkit for probing status codes, titles, and tech stacks.",
+      "upstream_url": "https://github.com/projectdiscovery/httpx",
+      "package_names": {
+        "apt_kali": "httpx-toolkit",
+        "pacman_blackarch": "httpx",
+        "go": "github.com/projectdiscovery/httpx/cmd/httpx@latest"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 24,
+      "version_signature": "projectdiscovery",
+      "notes": "WARNING: Python's HTTP client package also installs an executable named 'httpx'. IGDS checks version output to avoid false detection.",
+      "source_group": "open_source_extended",
+      "api_key_required": false
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "executable": "whatweb",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Next-generation web scanner identifying CMS, frameworks, servers, and headers.",
+      "upstream_url": "https://github.com/urbanadventurer/WhatWeb",
+      "package_names": {
+        "apt_kali": "whatweb",
+        "apt_debian": "whatweb",
+        "apt_ubuntu": "whatweb",
+        "pacman_blackarch": "whatweb"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 8,
+      "notes": "Supports JSON output (--log-json=-).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "executable": "katana",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Next-generation crawling and spidering framework for web asset inventory.",
+      "upstream_url": "https://github.com/projectdiscovery/katana",
+      "package_names": {
+        "apt_kali": "katana",
+        "pacman_blackarch": "katana",
+        "go": "github.com/projectdiscovery/katana/cmd/katana@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 28,
+      "notes": "Use strict scope flags (-cs) to stay within authorized domain.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "gowitness",
+      "name": "GoWitness",
+      "executable": "gowitness",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Web screenshot utility using headless Chrome for visual web asset inventory.",
+      "upstream_url": "https://github.com/sensepost/gowitness",
+      "package_names": {
+        "pacman_blackarch": "gowitness",
+        "go": "github.com/sensepost/gowitness@latest"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 30,
+      "notes": "Requires Chromium/Chrome installed locally.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "testssl",
+      "name": "testssl.sh",
+      "executable": "testssl.sh",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "GPL-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "linux",
+        "macos"
+      ],
+      "description": "Command-line tool checking server TLS/SSL protocols, ciphers, and misconfigurations.",
+      "upstream_url": "https://github.com/drwetter/testssl.sh",
+      "package_names": {
+        "apt_kali": "testssl.sh",
+        "apt_debian": "testssl.sh",
+        "apt_ubuntu": "testssl.sh",
+        "dnf": "testssl.sh",
+        "pacman": "testssl.sh"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 6,
+      "notes": "Supports JSON output (--jsonfile-pretty).",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "spiderfoot",
+      "name": "SpiderFoot",
+      "executable": "spiderfoot",
+      "category": "osint",
+      "scan_modes": [
+        "passive",
+        "osint",
+        "domain_recon"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "low_activity",
+      "supported_os": [
+        "linux",
+        "windows",
+        "macos"
+      ],
+      "description": "Open-source OSINT automation tool integrating 200+ public intelligence modules.",
+      "upstream_url": "https://github.com/smicallef/spiderfoot",
+      "package_names": {
+        "apt_kali": "spiderfoot",
+        "pacman_blackarch": "spiderfoot"
+      },
+      "adapter_status": "catalog_only",
+      "estimated_size_mb": 60,
+      "api_key_required": false,
+      "notes": "Core modules run without API keys; optional integrations accept keys.",
+      "source_group": "open_source_extended",
+      "version_signature": ""
+    },
+    {
+      "id": "nslookup",
+      "name": "nslookup (System DNS)",
+      "executable": "nslookup",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in OS DNS lookup utility for querying A, AAAA, MX, NS, TXT, and SOA records.",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+      "package_names": {
+        "apt_debian": "dnsutils",
+        "apt_ubuntu": "dnsutils",
+        "dnf": "bind-utils",
+        "pacman": "bind",
+        "zypper": "bind-utils"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Pre-installed on Windows 11; works offline from Kali/WSL2.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "ping",
+      "name": "ping (System ICMP)",
+      "executable": "ping",
+      "category": "host_discovery",
+      "scan_modes": [
+        "active",
+        "host_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in ICMP echo reachability utility with cross-OS flag adaptation.",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping",
+      "package_names": {
+        "apt_debian": "iputils-ping",
+        "apt_ubuntu": "iputils-ping",
+        "dnf": "iputils",
+        "pacman": "iputils",
+        "zypper": "iputils"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Pre-installed on Windows 11 and Linux. Limited to 2-4 probes.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "tracert",
+      "name": "traceroute / tracert",
+      "executable": "tracert",
+      "category": "network_discovery",
+      "scan_modes": [
+        "active",
+        "route_discovery"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in network route discovery utility (uses tracert on Windows, traceroute on Linux).",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+      "package_names": {
+        "apt_debian": "traceroute",
+        "apt_ubuntu": "traceroute",
+        "dnf": "traceroute",
+        "pacman": "traceroute",
+        "zypper": "traceroute"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Pre-installed on Windows 11; max 15 hops default.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "arp-table",
+      "name": "ARP Neighbor Table",
+      "executable": "arp",
+      "category": "host_discovery",
+      "scan_modes": [
+        "passive",
+        "local_network"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Mixed-Custom",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Reads the local OS ARP cache without transmitting any probe traffic.",
+      "upstream_url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp",
+      "package_names": {
+        "apt_debian": "net-tools",
+        "apt_ubuntu": "net-tools",
+        "dnf": "net-tools",
+        "pacman": "net-tools",
+        "zypper": "net-tools"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "100% passive local host cache inspection.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "openssl-tls",
+      "name": "OpenSSL TLS Inspector",
+      "executable": "openssl",
+      "category": "ssl_tls",
+      "scan_modes": [
+        "active",
+        "ssl_tls"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "Apache-2.0",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Inspects X.509 certificates, SANs, issuer, validity dates, and TLS protocol negotiation.",
+      "upstream_url": "https://www.openssl.org/",
+      "package_names": {
+        "apt_kali": "openssl",
+        "apt_debian": "openssl",
+        "apt_ubuntu": "openssl",
+        "dnf": "openssl",
+        "pacman": "openssl",
+        "zypper": "openssl"
+      },
+      "adapter_status": "implemented",
+      "estimated_size_mb": 5,
+      "notes": "Works natively on Windows (via Git OpenSSL) and Linux.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "python-http-probe",
+      "name": "IGDS HTTP Header & Tech Probe",
+      "executable": "python",
+      "category": "web_recon",
+      "scan_modes": [
+        "active",
+        "web"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Built-in read-only HTTP/HTTPS header, title, security-header, and technology fingerprinter.",
+      "upstream_url": "https://github.com/TanzimSQA/igds",
+      "package_names": {},
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Uses Python stdlib urllib/ssl with strict scope revalidation on redirects and zero external deps.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    },
+    {
+      "id": "python-dns-email",
+      "name": "IGDS Email Domain Analyzer (SPF/DMARC/MX)",
+      "executable": "python",
+      "category": "dns_discovery",
+      "scan_modes": [
+        "passive",
+        "email_config",
+        "dns_enum"
+      ],
+      "restricted": false,
+      "requires_root": false,
+      "license": "MIT",
+      "maintenance_status": "maintained",
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "description": "Analyzes MX, SPF, and DMARC DNS records via system nslookup/dig without sending mail.",
+      "upstream_url": "https://github.com/TanzimSQA/igds",
+      "package_names": {},
+      "adapter_status": "implemented",
+      "estimated_size_mb": 0,
+      "notes": "Safe read-only DNS configuration check.",
+      "source_group": "open_source_extended",
+      "api_key_required": false,
+      "version_signature": ""
+    }
+  ]
+}

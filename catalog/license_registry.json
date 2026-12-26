@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "licenses": {
+    "GPL-2.0": {"name": "GNU General Public License v2.0", "osi_approved": true, "category": "open_source_copyleft", "notes": "Free software under GPLv2."},
+    "GPL-2.0+": {"name": "GNU General Public License v2.0 or later", "osi_approved": true, "category": "open_source_copyleft", "notes": "Free software under GPLv2+."},
+    "GPL-3.0": {"name": "GNU General Public License v3.0", "osi_approved": true, "category": "open_source_copyleft", "notes": "Free software under GPLv3."},
+    "GPL-3.0+": {"name": "GNU General Public License v3.0 or later", "osi_approved": true, "category": "open_source_copyleft", "notes": "Free software under GPLv3+."},
+    "BSD-2-Clause": {"name": "BSD 2-Clause License", "osi_approved": true, "category": "open_source_permissive", "notes": "Permissive open-source license."},
+    "BSD-3-Clause": {"name": "BSD 3-Clause License", "osi_approved": true, "category": "open_source_permissive", "notes": "Permissive open-source license."},
+    "MIT": {"name": "MIT License", "osi_approved": true, "category": "open_source_permissive", "notes": "Permissive open-source license."},
+    "Apache-2.0": {"name": "Apache License 2.0", "osi_approved": true, "category": "open_source_permissive", "notes": "Permissive open-source license with patent grant."},
+    "MPL-2.0": {"name": "Mozilla Public License 2.0", "osi_approved": true, "category": "open_source_weak_copyleft", "notes": "Weak copyleft license."},
+    "AGPL-3.0": {"name": "GNU Affero General Public License v3.0", "osi_approved": true, "category": "open_source_copyleft", "notes": "Strong network copyleft license."},
+    "Nmap-NPSL": {"name": "Nmap Public Source License", "osi_approved": false, "category": "source_available_custom", "notes": "Source-available license with commercial redistribution restrictions; not OSI-approved."},
+    "Proprietary-Freeware": {"name": "Proprietary (Free/Commercial Editions)", "osi_approved": false, "category": "proprietary", "notes": "Closed-source software with Community/Free edition limits and paid commercial tiers."},
+    "Mixed-Custom": {"name": "Mixed / Custom License", "osi_approved": false, "category": "mixed_custom", "notes": "Contains components under different or custom non-OSI terms; review upstream LICENSE."},
+    "Unknown": {"name": "Unknown / Unverified", "osi_approved": false, "category": "unverified", "notes": "Verify license directly in upstream repository before redistribution."}
+  }
+}

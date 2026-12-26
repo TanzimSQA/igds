@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "igds"
+version = "1.0.0"
+description = "Information Gathering & Discovery Suite (IGDS) - Cross-Linux and Windows 11 defensive reconnaissance and asset discovery platform"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = [
+    "PySide6>=6.7.0",
+    "pydantic>=2.7.0",
+    "Jinja2>=3.1.4",
+    "reportlab>=4.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+igds = "app.main:main"
+igds-cli = "app.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["app*", "gui*", "core*", "integrations*", "adapters*", "plugins*", "parsers*", "database*", "reports*"]
